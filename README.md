@@ -1,8 +1,27 @@
-# SilvaTalk 03
+# SilvaTalk 03 · 让 Synthesizer V 开口说普通话
 
-### 纯 CPU，一秒一万字。让 Synthesizer V 开口说普通话。
+输入中文台词，生成可编辑的 `.svp` 工程。**31.6 万参数，1.22 MiB 权重。** 纯 CPU 预热后约一秒写完一万字，两线程从已有标注开始训练，不到一分钟导出模型。
 
-输入中文台词，得到可编辑的 `.svp` 工程。每个字的时长、音高曲线、停顿和重音都能在 SV2 里继续调。**模型 1.22 MiB，生成工程不需要显卡、PyTorch、联网或 API Key。**
+[下载安装包](https://github.com/caix42088-spec/SilvaTalk/releases/latest) · [先做一句](#先做一句) · [长篇并行生成](#长篇并行生成) · [自己训练](training/README.md)
+
+## 636 万字的《蛊真人》，多久能写成语调工程？
+
+**87.07 秒，平均每秒 73,052 个原文汉字。** v0.4.0 用 6 个 CPU 工作进程共享一张 RTX 4060 Ti，预热后生成、回读并核验了 1,276 份工程。计入初始化、文本预处理和预热共 **102.28 秒**。计时只覆盖工程处理，音频另由 SV2 渲染。
+
+![SilvaTalk 03 长篇并行实测，i5-12600KF 与 RTX 4060 Ti 处理 636 万字](benchmarks/book.png)
+
+这份 4.0 阅读版 TXT 有 6,360,858 个汉字。数字、符号及外文等转写后共生成 **6,360,997 个音符**和 **826,803 条音高曲线**，累计写入 5.72 GiB。逐份回读后，按原顺序拼接的文字与转写输入一致。
+
+| 同一份全文，两次独立实测 | 预热后生成与核验 | 含初始化、预处理和预热 | 原文汉字/秒 |
+| --- | ---: | ---: | ---: |
+| 并行实验脚本 | 90.04 秒 | 95.25 秒 | 70,646 |
+| v0.4.0 长篇命令 | **87.07 秒** | 102.28 秒 | **73,052** |
+
+两次均为单次实测，机器负载和启动开销会影响结果。[查看测试方法](benchmarks/README.md#长篇并行实测) · [统计 JSON](benchmarks/book.json) · [逐份计时 CSV](benchmarks/book.csv)
+
+## 纯 CPU，一秒一万字
+
+生成工程不需要显卡、PyTorch、联网或 API Key。每个字的时长、音高曲线、停顿和重音都能在 SV2 里继续调。
 
 | i5-12600KF 实测 | 用时 | 进程峰值工作集 |
 | --- | ---: | ---: |
@@ -23,10 +42,10 @@
 
 ## 先做一句
 
-用 Python 3.11 及以上版本，建议 3.12。下载 [Python 安装包（内含权重）](https://github.com/caix42088-spec/SilvaTalk/releases/download/v0.3.0/silvatalk-0.3.0-py3-none-any.whl)，或直接在虚拟环境中执行以下命令。依赖需支持你的系统和 Python 版本。
+用 Python 3.11 及以上版本，建议 3.12。下载 [Python 安装包（内含权重）](https://github.com/caix42088-spec/SilvaTalk/releases/download/v0.4.0/silvatalk-0.4.0-py3-none-any.whl)，或直接在虚拟环境中执行以下命令。依赖需支持你的系统和 Python 版本。
 
 ```bash
-python -m pip install https://github.com/caix42088-spec/SilvaTalk/releases/download/v0.3.0/silvatalk-0.3.0-py3-none-any.whl
+python -m pip install https://github.com/caix42088-spec/SilvaTalk/releases/download/v0.4.0/silvatalk-0.4.0-py3-none-any.whl
 python -m silvatalk --text "雨停啦，要不要一起出去走走？" --out out/hello
 ```
 
@@ -38,9 +57,31 @@ python -m silvatalk --text "雨停啦，要不要一起出去走走？" --out ou
 python -m silvatalk --file 台词.txt --voice-project 我的歌手.svp --out out/take2 --details
 ```
 
-- 支持普通话汉字、逗号、句号、问号和叹号。数字和英文请先写成实际读法。每句最多 96 个汉字，长稿用句末标点分句，换行只作空白。
+- 单句命令支持普通话汉字、逗号、句号、问号和叹号。数字和英文请先写成实际读法。每句最多 96 个汉字，长稿用句末标点分句，换行只作空白。
 - 输出目录必须是新目录，避免覆盖已调过的工程。使用 `--details` 可额外得到逐字起止信息、拼音与音高锚点。SVP 和详情文件都包含台词，分享前请自行检查。
 - 可用 `--stdin` 读取 UTF-8 标准输入。所有参数见 `python -m silvatalk --help`。
+
+## 长篇并行生成
+
+准备一份 UTF-8 纯文本，指定一个尚不存在的输出目录。CPU 可以直接跑，内存吃紧时把 `--workers` 调到 2 或 1。
+
+```bash
+python -m silvatalk.book --file 小说.txt --workers 4 --out out/book
+```
+
+**用 NVIDIA 显卡**　先按 [PyTorch 安装页](https://pytorch.org/get-started/locally/) 选择适合系统和驱动的 CUDA 版本，再安装 ONNX。以下命令与上面的 CPU 示例使用不同输出目录。
+
+```bash
+python -m pip install "onnx>=1.17,<2"
+python -c "import torch; print(torch.cuda.is_available())"
+python -m silvatalk.book --file 小说.txt --device cuda --workers 6 --batch-size 128 --out out/book-gpu
+```
+
+检查命令应输出 `True`。显卡模式从随包的第三版 ONNX 读取参数，由一个进程处理所有批次。CPU 模式支持 `--model-dir` 自训练模型。两个模式都能使用 `--voice-project`、`--unassigned`、语速和语气开关。
+
+- 默认按句分段，每份工程最多 5,000 字。按编号依次打开 `part-00001/SilvaTalk.svp`、`part-00002/SilvaTalk.svp` 等。用 `--chunk-size` 修改上限，范围 96–20,000 字。
+- 超过 96 字的单句优先在逗号处切开，找不到时按字数切分。换行作为句子边界，常用中文标点会统一处理。数字默认逐位读。遇到未指定的外文会提示补充 [JSON 读法表](benchmarks/readings.json)，用 `--readings 我的读法.json` 加载。建议先试读一段，检查专名和多音字。
+- 默认保留工程。**只想测速时加 `--benchmark`**，程序会将工程写到新建的临时目录，回读后立即清理，仅保留 `results.json` 和 `chunks.csv`。两种模式都会核对文字、时序和音高曲线数量。核验失败时不生成成功报告。
 
 ## 调整语气
 
