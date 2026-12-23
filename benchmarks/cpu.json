@@ -1,0 +1,13 @@
+{
+  "rows": 5072,
+  "validation_rows": 242,
+  "device": "cpu",
+  "threads": 2,
+  "parameters": 316349,
+  "epochs": 18,
+  "best_epoch": 7,
+  "train_and_validate_s": 42.59806180000305,
+  "torch": "2.11.0+cu128",
+  "wall_s": 48.463,
+  "tree_max_sampled_rss_MiB": 775.29
+}

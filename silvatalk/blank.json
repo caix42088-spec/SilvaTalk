@@ -1,0 +1,283 @@
+{
+  "version": 204,
+  "projectMixer": {
+    "linkRoomSettings": true
+  },
+  "uuid": "",
+  "time": {
+    "meter": [
+      {
+        "index": 0,
+        "numerator": 4,
+        "denominator": 4
+      }
+    ],
+    "tempo": [
+      {
+        "position": 0,
+        "bpm": 120.0
+      }
+    ],
+    "startTimeSeconds": 0
+  },
+  "library": [
+    {
+      "name": "",
+      "uuid": "",
+      "parameters": {
+        "pitchDelta": {
+          "mode": "linear",
+          "points": []
+        },
+        "vibratoEnv": {
+          "mode": "linear",
+          "points": []
+        },
+        "loudness": {
+          "mode": "linear",
+          "points": []
+        },
+        "tension": {
+          "mode": "linear",
+          "points": []
+        },
+        "breathiness": {
+          "mode": "linear",
+          "points": []
+        },
+        "voicing": {
+          "mode": "linear",
+          "points": []
+        },
+        "gender": {
+          "mode": "linear",
+          "points": []
+        },
+        "toneShift": {
+          "mode": "linear",
+          "points": []
+        },
+        "mouthOpening": {
+          "mode": "linear",
+          "points": []
+        }
+      },
+      "vocalModes": {},
+      "pitchControls": [],
+      "notes": [],
+      "musicalScale": {
+        "type": "Major",
+        "root": "C"
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "name": "SilvaTalk",
+      "dispColor": "ff7db235",
+      "dispOrder": 0,
+      "renderEnabled": true,
+      "mixer": {
+        "gainDecibel": 0.0,
+        "pan": 0.0,
+        "mute": false,
+        "solo": false,
+        "display": true,
+        "fxPresetName": "",
+        "fxParams": {
+          "room": {
+            "enabled": false,
+            "positionX": 0.0,
+            "positionY": 0.0,
+            "size": 15.0,
+            "reflectionGain": 0.0
+          },
+          "postRoomEq": {
+            "enabled": false,
+            "filters": [
+              {
+                "freq": 117.69999694824219,
+                "gain": 0.0,
+                "q": 0.709999978542328
+              },
+              {
+                "freq": 692.7999877929688,
+                "gain": 0.0,
+                "q": 0.709999978542328
+              },
+              {
+                "freq": 4077.699951171875,
+                "gain": 0.0,
+                "q": 0.709999978542328
+              }
+            ],
+            "lowShelf": {
+              "freq": 25.0,
+              "gain": 0.0
+            }
+          },
+          "compressor": {
+            "enabled": false,
+            "attack": 0.0,
+            "ratio": 4.0,
+            "threshold": -10.0
+          },
+          "reverb": {
+            "enabled": false,
+            "type": "clean",
+            "preDelay": 0.050000000745058,
+            "decay": 1.0,
+            "dryWetRatio": 0.5
+          }
+        }
+      },
+      "mainGroup": {
+        "name": "",
+        "uuid": "",
+        "parameters": {
+          "pitchDelta": {
+            "mode": "linear",
+            "points": []
+          },
+          "vibratoEnv": {
+            "mode": "linear",
+            "points": []
+          },
+          "loudness": {
+            "mode": "linear",
+            "points": []
+          },
+          "tension": {
+            "mode": "linear",
+            "points": []
+          },
+          "breathiness": {
+            "mode": "linear",
+            "points": []
+          },
+          "voicing": {
+            "mode": "linear",
+            "points": []
+          },
+          "gender": {
+            "mode": "linear",
+            "points": []
+          },
+          "toneShift": {
+            "mode": "linear",
+            "points": []
+          },
+          "mouthOpening": {
+            "mode": "linear",
+            "points": []
+          }
+        },
+        "vocalModes": {},
+        "pitchControls": [],
+        "notes": [],
+        "musicalScale": {
+          "type": "Major",
+          "root": "C"
+        }
+      },
+      "mainRef": {
+        "uuid": "",
+        "groupID": "",
+        "blickAbsoluteBegin": 0,
+        "blickAbsoluteEnd": 0,
+        "blickOffset": 0,
+        "pitchOffset": 0,
+        "mute": false,
+        "isInstrumental": false,
+        "database": {
+          "name": "MEDIUM5·Shian AI 2",
+          "language": "mandarin",
+          "languageOverride": "",
+          "backendType": "SVR3",
+          "version": "205"
+        },
+        "dictionary": "",
+        "voice": {
+          "vocalModeInherited": true,
+          "vocalModePreset": "",
+          "vocalModeParams": {},
+          "choirSeatingSeparation": 0.7
+        },
+        "voicePresetName": "",
+        "takes": {
+          "activeTakeId": 0,
+          "takes": [
+            {
+              "id": 0,
+              "seedDuration": 0,
+              "seedPitch": 0,
+              "seedTimbre": 0,
+              "liked": false
+            }
+          ]
+        },
+        "timestampLMR": 0,
+        "timestampLRSR": 0
+      },
+      "groups": [
+        {
+          "uuid": "",
+          "groupID": "",
+          "blickAbsoluteBegin": 0,
+          "blickAbsoluteEnd": 0,
+          "blickOffset": 0,
+          "pitchOffset": 0,
+          "mute": false,
+          "isInstrumental": false,
+          "database": {
+            "name": "",
+            "language": "",
+            "phoneset": "",
+            "languageOverride": "",
+            "phonesetOverride": "",
+            "backendType": "",
+            "version": "-2"
+          },
+          "dictionary": "",
+          "voice": {
+            "vocalModeInherited": true,
+            "vocalModePreset": "",
+            "vocalModeParams": {},
+            "choirSeatingSeparation": 0.7
+          },
+          "voicePresetName": "",
+          "takes": {
+            "activeTakeId": 0,
+            "takes": [
+              {
+                "id": 0,
+                "seedDuration": 0,
+                "seedPitch": 0,
+                "seedTimbre": 0,
+                "liked": false
+              }
+            ]
+          },
+          "timestampLMR": 0,
+          "timestampLRSR": 0
+        }
+      ]
+    }
+  ],
+  "loopBegin": 0,
+  "loopEnd": 0,
+  "loopEnabled": false,
+  "renderConfig": {
+    "destination": "",
+    "filename": "SilvaTalk",
+    "numChannels": 2,
+    "aspirationFormat": "noAspiration",
+    "bitDepth": 32,
+    "sampleRate": 48000,
+    "exportMixDown": true,
+    "exportPitch": false,
+    "bypassPan": false,
+    "bypassGain": false,
+    "bypassEffects": false
+  }
+}

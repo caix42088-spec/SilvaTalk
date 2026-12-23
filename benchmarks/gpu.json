@@ -1,0 +1,17 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Ti",
+  "epoch_samples": 5288,
+  "steps_per_epoch": 83,
+  "parameters": 316349,
+  "torch_version": "2.11.0+cu128",
+  "effective_training_ms": 11052320,
+  "epochs": 22,
+  "best_epoch": 12,
+  "updates": 1826,
+  "train_and_validate_s": 16.841,
+  "peak_gpu_MiB": 113.25,
+  "elapsed_s": 21.167,
+  "train_rows": 5072,
+  "mode": "continued training with short-sentence oversampling",
+  "version": "03"
+}

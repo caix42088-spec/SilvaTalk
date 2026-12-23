@@ -1,0 +1,31 @@
+{
+  "mode": "predict",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "cpu": 0,
+  "characters": 10000,
+  "runs_s": [
+    0.572024799999781,
+    0.578525399992941,
+    0.5154395999998087,
+    0.5255844999919645,
+    0.5472993000003044,
+    0.5222341999906348,
+    0.4771579000080237
+  ],
+  "median_s": 0.5255844999919645,
+  "chars_per_second": 19026,
+  "first_including_import_s": 4.787544000006164,
+  "rss_MiB": 118.9,
+  "peak_working_set_MiB": 118.9,
+  "platform": "win32",
+  "python": "3.12.14",
+  "versions": {
+    "pypinyin": "0.56.0",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "scipy": "1.18.1",
+    "orjson": "3.13.0"
+  }
+}
